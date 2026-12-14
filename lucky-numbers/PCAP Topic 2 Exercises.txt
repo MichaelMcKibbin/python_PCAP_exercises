@@ -1,0 +1,121 @@
+
+Topic 2 Assignment: 
+Strings, String and List Methods, and Exceptions 
+ 
+Instructions:  
+
+There are two exercises in this assignment. Attempt both questions. Sample solutions are made available for both exercises. Please post any queries about the exercises in the Topic 2 forum on the eCollege course. 
+ 
+Exercise 1:  Ambianese (A new language) 
+
+Your task here is to create an app that converts a sentence from English into Ambianese, a fictional language. This will only require a small amount of code, but it will allow you to become familiar with the exam objectives in this domain focusing on strings. 
+ 
+App requirements: 
+•	It should take input (a sentence) from an end user 
+•	The sentence should be split into a list of words. We can then look at each word independently 
+•	The following alterations should be made to the elements. Given that strings are immutable, you will need to create a new list to hold the newly created strings that meet the requirements below. You will not be modifying the strings in the original list: 
+o	If the element is a whole number, prefix it with a dollar sign 
+o	If the element contains the word ‘lunch’ in it, replace it with the string 
+‘1:30PM’ o If the element matches one of the words in a list of code words, replace the word with ‘Ambiance’ 
+o	If the length of the word is greater than 8 characters, replace the word with 
+‘Ambiance’ o For all other words, check if the first character in the word is a lowercase letter. If it is, then convert it to uppercase. You should use chr() and ord() to solve this. You will need to familiarise yourself with code points, so that you are aware of the difference between a lowercase character and its corresponding uppercase version. Case conversion methods shouldn’t be used here. Remember, you are only converting the first character to uppercase. 
+•	The new list containing the newly created strings should now be converted back to a sentence using the join method 
+ 
+What you will need: 
+•	The following list should be defined up at the top of your code: 
+code_words = ['lucozade', 'office', 'car', 'cornflakes', 'soup'] 
+•	As mentioned above, an empty list is required so that you can append the newly created strings to it 
+ 
+Testing the code: 
+To test the code, the following sentence should be entered as user input: 
+10 for the breakfast. I hope that my cornflakes at lunchtime will be cheaper! 
+The output at the end of code execution should be: 
+$10 For The Ambiance I Hope That My Ambiance At 1:30PM Will Be Cheaper! 
+ 
+If you are having difficulties putting together a particular portion of this app, please refer to the tips section below for some guidance: 
+ 
+Tips: 
+•	isdecimal() can be used to determine if the string is a decimal string 
+•	find() can be used to search for the substring ‘lunch’ within a string 
+•	The in operator will allow you to easily check if an element is in a list (or other complex data type) 
+•	To convert the first character of all remaining words to uppercase, you will need to use indexing(to reference the first character that needs manipulating) and slicing(to reference the remainder of the word that should remain unchanged). You can then concatenate the strings together again after the case conversion, appending this new string to the list 
+ 
+ 
+
+
+
+
+
+ 
+Exercise 2: Lucky Numbers App 
+
+Your task here is to create an app that performs a random lotto draw. It also allows users to check their numbers against those that were drawn. 
+ 
+What you will need: 
+The following code should be placed at the top of the file: 
+import random todays_draw = [] 
+available_nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25] 
+ 
+App requirements: 
+•	You need to define two functions, neither of which will take any arguments: 
+o	lotto_draw() o check_numbers() 
+•	The lotto_draw function should handle the following: 
+o	3 numbers should be pulled from the list at random o The numbers should be sorted in ascending numeric order o The result of the draw should be printed to the console. It should be formatted as follows: 
+ 
+The result of today's draw is........ 
+ 
+[7, 8, 25] 
+ 
+•	The check_numbers function should handle the following: 
+o	Take the user's lotto numbers using the input function 
+o	The numbers should be entered in the following format:  1,2,3    (three numbers separated by commas) 
+o	The numbers should be split and placed inside of a list (each element in the list should be of type int) 
+o	You should iterate through the user’s numbers to check whether any of them came out in today’s draw. If a number was drawn, display a message to the user, such as:  "***3 was drawn***" 
+o	A print statement should be used to tell the user how many numbers that they got correct 
+o	If all three numbers match, the following should be printed:  'Wow, you have won the lotto!' 
+
+
+After meeting all of the above requirements, you can start testing your app(and see how easy it breaks!). The problem with taking input from the user, is that we have little, in fact, no control over exactly what they decide to type in.  
+Try to crash the app in a few different ways: 
+•	Try passing in something that clearly can’t be converted to an int 
+•	Try using spaces instead of commas to separate the numbers 
+•	Although each ticket should have three numbers on it, try passing in a different amount of numbers (This technically won’t crash the app, but the app certainly isn’t set up to handle this appropriately at the moment) 
+•	Try passing in numbers outside of the valid range of 1 to 25 (Again, this won’t crash the app, but it won’t be handled appropriately) 
+
+App modifications: 
+Given how easy it is to either crash the app or have it accept undesired input, we need to introduce exception handling to handle such scenarios. 
+The following modifications should be made: 
+•	A try-except construct should be added, with the code likely to raise the error placed inside the try block 
+•	The except block should explicitly catch the exception raised when the data type conversion isn’t possible 
+•	Make sure to supply an alias for the exception 
+•	Inside the except block, print out the error message which is stored in the args tuple • We need to handle invalid tickets (Those that don’t have exactly 3 numbers on them). To do this, a custom exception should be created, called InvalidTicketException. After creating the exception class, you can raise the custom exception any time a lotto ticket is being checked with an invalid amount of numbers on it. 
+•	You should supply the following message when raising the custom exception:  
+‘Invalid Ticket:  Should contain three numbers’ 
+•	The custom exception should be raised inside of the try block, and handled by the same except block that is handling the ValueError 
+•	A second except block should be added to catch the more general Exception objects when raised. You should again print the error message to the console 
+•	The other potential problem was that the user could enter numbers outside the valid range of 1 to 25. We will handle this one using the assert statement. If any of the numbers entered by the user are outside the valid range, the AssertionError will be raised. You can provide the following error message: 
+
+‘This ticket contains numbers that are not in the draw (1 to 25)’ 
+
+•	If no exceptions are raised, the following statement should be printed before we let the user know how many numbers they got correct: 
+
+‘Thank you for providing your lotto numbers. We will check them now.....’ 
+
+The app should now be able to handle a variety of inputs appropriately. 
+ 
+Please note:  
+Although we have incorporated the assert statement into our final code, this is merely for the purposes of getting comfortable with that particular exam objective. The assert statement is reserved for testing/debugging and wouldn’t be left in production code.  
+After locating the bug, you could look to handle the issue appropriately by explicitly raising and handling an exception. This could be another custom exception, such as LottoNumberOutOfRangeException. 
+ 
+ 
+ 
+End of Exercises 
+ 
+ 
+ 
+  
+ 
+ 
+ 
+ 
+   
