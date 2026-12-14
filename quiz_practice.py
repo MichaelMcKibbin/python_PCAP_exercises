@@ -181,14 +181,6 @@ assert var !=0
 
 
 
-print("\n#===========================")
-
-datetime5=datetime(2019,11,27,11,27,22)
-datetime6=datetime(2019,11,26,0,0,0)
-print(datetime5 - datetime6)
-
-
-
 
 print("\n#===========================")
 
@@ -218,3 +210,42 @@ foo7=list(filter(lambda x: x % 2, numbers17))
 print(foo7)
 
 print("\n#===========================")
+
+print("\n#===========================")
+
+datetime5=datetime(2019,11,27)
+datetime6=datetime(2019,11,26)
+print(datetime5 - datetime6)
+
+
+print("\n#===========================")
+nums=[i+i for i in range(10)]
+new_nums=list(map(lambda x: x * 2, nums))
+# new_nums2=map(lambda x: x * 2, nums)
+# new_nums3=map(list(lambda x: x * 2, nums))
+new_nums4=list(filter(lambda x: x * 2, nums))
+
+print(new_nums)
+# print(new_nums2))
+#print(list(new_nums3))
+print(new_nums4)
+
+print("\n#===========================")
+
+
+today=date.today()
+print(f"Today's date is: {today}")
+print(f"Today's date is: {today.strftime('%d-%m-%y')}")
+
+print("\n#===========================")
+
+
+
+
+print("\n#===========================")
+
+
+
+
+print("\n#===========================")
+
